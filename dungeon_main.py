@@ -32,8 +32,7 @@ def lose(save):
     print(f"{save[0]} was defeted...")
     print(f"Rooms Explored: {save[3]}")
     print(f"Total Gold: {save[2]}")
-    print("You may have fallen now, but you can always get back up!")
-    sys.exit()
+    print("You may have fallen now, but you can always get back up!\n")
 
 def battle(save, inventory, enemy):
     print(f"The {enemy[0]} attacks you!")
@@ -51,7 +50,7 @@ def battle(save, inventory, enemy):
                     p_attack = random.randint(8, 15)
                     enemy[1] -= p_attack
                     print(f"You attack the {enemy[0]} for {p_attack} damage!")
-                    if enemy[0] == "hydra":
+                    if enemy[0] == "Hydra":
                         enemy[4] += 1
                     break
                 elif choice == 2:
@@ -88,6 +87,7 @@ def battle(save, inventory, enemy):
             if save[1] <= 0:
                 print("You were defeted...\n")
                 lose(save)
+                return
                 
     save[2] += 10
     print("You earned 10 gold!\n")
@@ -125,14 +125,30 @@ def view(save, inventory):
     print(f"Total Items: {len(inventory)}")
     print()
 
-def heal(save):
-    pass
+def heal(save, inventory):
+    if len(inventory) > 0:
+        print(f"You used a {inventory[0]}!")
+        inventory.pop(0)
+        health = save[1]
+        new_health = 25
+        save[1] += 25
+        if save[1] > 100:
+            save[1] = 100
+            new_health = 100 - health
+        print(f"Health restored: {new_health}")
+        print(f"Current Health: {save[1]}")
+        print(f"Healing Potions Remaining: {len(inventory)}\n")
+    else:
+        print("You have no Potions!\n")
 
 def save_game(save):
     pass
 
 def load_game(save, inventory):
+    
     while True:
+        if save[1] <= 0:
+            return
         print("====== MAIN MENU ======")
         print(f"Player: {save[0]}")
         print(f"Health: {save[1]} / 100")
@@ -154,6 +170,8 @@ def load_game(save, inventory):
             explore(save, inventory)
         elif choice == 2:
             view(save, inventory)
+        elif choice == 3:
+            heal(save, inventory)
         elif choice == 5:
             end_game = input("Are you use you would like to quit game? Any unsaved progress will be lost. (y/n): ")
             if end_game.lower() == "y":
@@ -173,25 +191,26 @@ def new_game():
     return save, inventory
     
 def main():
-    start = title_screen()
-    if start == 1:
-        print("New Game Start")
-        save, inventory = new_game()
-        load_game(save, inventory)
-    if start == 2:
-        try:
-            with open("dungeon_save.dat", "rb") as file:
-                save = pickle.load(file)
-            print(f"Loading {save[0]}'s game.\n")
-            inventory = [save[4]]
+    while True:
+        start = title_screen()
+        if start == 1:
+            print("New Game Start")
+            save, inventory = new_game()
             load_game(save, inventory)
-        except FileNotFoundError:
-            print("No save data detected. Starting new game.")
-            save = new_game()
-            load_game(save, inventory)
-    if start == 3:
-        print("Bye!")
-        sys.exit()
+        if start == 2:
+            try:
+                with open("dungeon_save.dat", "rb") as file:
+                    save = pickle.load(file)
+                print(f"Loading {save[0]}'s game.\n")
+                inventory = [save[4]]
+                load_game(save, inventory)
+            except FileNotFoundError:
+                print("No save data detected. Starting new game.")
+                save = new_game()
+                load_game(save, inventory)
+        if start == 3:
+            print("Bye!")
+            sys.exit()
 
 if __name__ == "__main__":
     main()

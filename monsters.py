@@ -15,5 +15,5 @@ def encounter():
         return orc
 
 def final_boss():
-    hydra = ["Hydra", 100, 4, 9, 1]  #The Hydra has a special gimick. The more it gets hit, the more turns it gets.
+    hydra = ["Hydra", 70, 0, 8, 1]  #The Hydra has a special gimick. The more it gets hit, the more turns it gets.
     return hydra

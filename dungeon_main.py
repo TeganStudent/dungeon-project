@@ -141,11 +141,12 @@ def heal(save, inventory):
     else:
         print("You have no Potions!\n")
 
-def save_game(save):
-    pass
+def save_game(save, inventory):
+    with open("dungeon_save.dat", "wb") as file:
+        pickle.dump(save, file)
+    print("Game Saved!\n")
 
 def load_game(save, inventory):
-    
     while True:
         if save[1] <= 0:
             return
@@ -172,11 +173,16 @@ def load_game(save, inventory):
             view(save, inventory)
         elif choice == 3:
             heal(save, inventory)
+        elif choice == 4:
+            save_game(save, inventory)
         elif choice == 5:
-            end_game = input("Are you use you would like to quit game? Any unsaved progress will be lost. (y/n): ")
+            print("Are you use you would like to quit game?")
+            end_game = input("Any unsaved progress will be lost. (y/n): ")
             if end_game.lower() == "y":
                 print("Bye!")
                 sys.exit()
+        else:
+            print("Number must be one of the listed options.")
 
 def new_game():
     name = input("Enter your name: ")

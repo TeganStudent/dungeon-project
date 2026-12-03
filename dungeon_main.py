@@ -3,6 +3,7 @@ import pickle
 import sys
 import monsters
 
+#title_screen() passes the choice to the main() function
 def title_screen():
     print("===== TEGAN'S DUNGEON EXPLORER =====")
     print("1. New Game")
@@ -25,6 +26,7 @@ def title_screen():
         except:
             print("Input must be a number!")
 
+#if the player survives room 10
 def win(save):
     print("================================")
     print("        CONGRATULATIONS!       ")
@@ -34,7 +36,8 @@ def win(save):
     print(f"Remaining Health: {save[1]}")
     print(f"Total Gold: {save[2]}")
     print("You Win!\n")
-    
+
+#if the player's Health reaches 0 in battle
 def lose(save):
     print("===========================")
     print("        Game Over...       ")
@@ -42,8 +45,10 @@ def lose(save):
     print(f"{save[0]} was defeted...")
     print(f"Rooms Explored: {save[3]}")
     print(f"Total Gold: {save[2]}")
+    
     print("You may have fallen now, but you can always get back up!\n")
 
+#if explore passes this event, a battle with a random monster will start
 def battle(save, inventory, enemy):
     print(f"The {enemy[0]} attacks you!")
     while True:
@@ -74,7 +79,7 @@ def battle(save, inventory, enemy):
                     else:
                         print("You have no more Potions!")
                 elif choice == 3:
-                    if enemy[0] == "hydra":
+                    if enemy[0] == "Hydra":
                         print("Escape failed!")
                         break
                     escape = random.randint(1,2)
@@ -102,6 +107,8 @@ def battle(save, inventory, enemy):
     save[2] += 10
     print("You earned 10 gold!\n")
 
+#explore increments the room count and causes an event to occure
+#in the tenth room, the player will always fight the Hydra
 def explore(save, inventory):
     print("You enter the next room...")
     save[3] += 1
@@ -128,6 +135,7 @@ def explore(save, inventory):
             print("You enter a dark, empty room.")
             print("There is nothing here.\n")
 
+#view shows the player's inventory
 def view(save, inventory):
     print("====== INVENTORY ======")
     for i, item in enumerate(inventory):
@@ -135,6 +143,7 @@ def view(save, inventory):
     print(f"Total Items: {len(inventory)}")
     print()
 
+#heal consumes a healing potion from the players inventory
 def heal(save, inventory):
     if len(inventory) > 0:
         print(f"You used a {inventory[0]}!")
@@ -151,11 +160,13 @@ def heal(save, inventory):
     else:
         print("You have no Potions!\n")
 
+#save_game writes to the dungeon_save.dat file
 def save_game(save, inventory):
     with open("dungeon_save.dat", "wb") as file:
         pickle.dump(save, file)
     print("Game Saved!\n")
 
+#The load_game function is where the dungeon game primarily takes place
 def load_game(save, inventory):
     while True:
         if save[1] <= 0:
@@ -208,7 +219,8 @@ def new_game():
     print(f"A violent mutiny has taken place in the grounds that were once your's.")
     print(f"Ventrue down, and take back what is rightfully yours\n")
     return save, inventory
-    
+
+#The main() function controls the title screan options
 def main():
     while True:
         start = title_screen()

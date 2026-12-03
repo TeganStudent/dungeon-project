@@ -25,6 +25,16 @@ def title_screen():
         except:
             print("Input must be a number!")
 
+def win(save):
+    print("================================")
+    print("        CONGRATULATIONS!       ")
+    print("================================")
+    print(f"{save[0]} has escaped!")
+    print(f"Rooms Explored: {save[3]}")
+    print(f"Remaining Health: {save[1]}")
+    print(f"Total Gold: {save[2]}")
+    print("You Win!\n")
+    
 def lose(save):
     print("===========================")
     print("        Game Over...       ")
@@ -149,6 +159,9 @@ def save_game(save, inventory):
 def load_game(save, inventory):
     while True:
         if save[1] <= 0:
+            return
+        if save[3] == 10:
+            win(save)
             return
         print("====== MAIN MENU ======")
         print(f"Player: {save[0]}")

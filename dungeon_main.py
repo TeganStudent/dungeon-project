@@ -98,7 +98,7 @@ def explore(save, inventory):
     if save[3] == 10:
         enemy = monsters.final_boss()
         battle(save, inventory, enemy)
-    else
+    else:
         event = random.randint(1, 100)
         if event <= 40:
             enemy = monsters.encounter()
@@ -114,9 +114,16 @@ def explore(save, inventory):
             inventory.append(item)
             print(f"You discovered a {item}")
             print(f"A {item} has been added to your inventory.\n")
+        elif event <= 100:
+            print("You enter a dark, empty room.")
+            print("There is nothing here.\n")
 
-def view(save):
-    pass
+def view(save, inventory):
+    print("====== INVENTORY ======")
+    for i, item in enumerate(inventory):
+        print(f"{i +1}. {item}")
+    print(f"Total Items: {len(inventory)}")
+    print()
 
 def heal(save):
     pass
@@ -145,8 +152,10 @@ def load_game(save, inventory):
                 print("Input must be a number!")
         if choice == 1:
             explore(save, inventory)
+        elif choice == 2:
+            view(save, inventory)
         elif choice == 5:
-            end_game = input("Are you use you would like to quit game? Any unsaved progress will be lost.")
+            end_game = input("Are you use you would like to quit game? Any unsaved progress will be lost. (y/n): ")
             if end_game.lower() == "y":
                 print("Bye!")
                 sys.exit()
